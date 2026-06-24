@@ -1,203 +1,103 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bí mật động trời về Nghĩa!</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            width: 100vw;
-            height: 100vh;
-            background: radial-gradient(circle, #2c3e50, #000000);
-            color: white;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            user-select: none;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bí mật 😏</title>
 
-        .container {
-            text-align: center;
-            pointer-events: none; /* Để click xuyên qua container xuống body */
-        }
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial;
+    color: white;
+    overflow: hidden;
+}
 
-        h1 {
-            font-size: 2.5rem;
-            color: #f1c40f;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-            margin-bottom: 10px;
-        }
+#cover {
+    text-align: center;
+}
 
-        p.hint {
-            font-size: 1.2rem;
-            color: #bdc3c7;
-        }
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    background: red;
+    color: white;
+}
 
-        /* Nút bấm Bait trêu ngươi */
-        #bait-btn {
-            position: absolute;
-            padding: 15px 30px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: white;
-            background-color: #e74c3c;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
-            transition: all 0.1s ease;
-            pointer-events: auto; /* Cho phép tương tác */
-        }
+#troll {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url("https://media.tenor.com/x8v1oNUOmg4AAAAd/rickroll-roll.gif") center/cover;
+}
 
-        /* Thần chú rung lắc khi bị click */
-        .shake {
-            animation: shakeEffect 0.2s ease-in-out;
-        }
+.text {
+    position: absolute;
+    color: lime;
+    font-weight: bold;
+    animation: fall linear forwards;
+}
 
-        @keyframes shakeEffect {
-            0% { transform: translate(0, 0); }
-            20% { transform: translate(-10px, 10px); }
-            40% { transform: translate(10px, -10px); }
-            60% { transform: translate(-10px, -10px); }
-            80% { transform: translate(10px, 10px); }
-            100% { transform: translate(0, 0); }
-        }
-
-        /* Phần tử troll xuất hiện */
-        .troll-popup {
-            position: absolute;
-            transform: translate(-50%, -50%);
-            background: #fff;
-            padding: 12px;
-            border-radius: 15px;
-            box-shadow: 0px 10px 30px rgba(255, 71, 87, 0.5);
-            text-align: center;
-            pointer-events: none;
-            z-index: 9999;
-        }
-
-        .troll-popup img {
-            width: 160px;
-            height: 160px;
-            object-fit: cover;
-            border-radius: 10px;
-            border: 3px solid #d63031;
-        }
-
-        .troll-popup p {
-            color: #d63031;
-            font-weight: 900;
-            font-size: 1.4rem;
-            margin: 10px 0 0 0;
-            text-transform: uppercase;
-        }
-
-        @keyframes popOut {
-            0% { transform: translate(-50%, -50%) scale(0) rotate(-20deg); opacity: 0; }
-            100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
-        }
-    </style>
+@keyframes fall {
+    0% { transform: translateY(-50px); }
+    100% { transform: translateY(110vh); }
+}
+</style>
 </head>
+
 <body>
 
-    <div class="container">
-        <h1>SỰ THẬT KINH HOÀNG VỀ THẰNG NGHĨA CHƯA AI BIẾT!</h1>
-        <p class="hint">Click vào bất cứ đâu để giải mã...</p>
-    </div>
+<div id="cover">
+    <h1>Bấm để xem bí mật 😏</h1>
+    <button id="btn">Click me</button>
+</div>
 
-    <!-- Nút bait chạy trốn -->
-    <button id="bait-btn">Bấm vào đây để xem ảnh dìm của Nghĩa</button>
+<div id="troll"></div>
 
-    <!-- Audio tiếng chó sủa giả lập (Sử dụng link online miễn phí) -->
-    <audio id="dog-bark" src="https://assets.mixkit.co/active_storage/sfx/953/953-200.wav" preload="auto"></audio>
+<script>
+let audio;
+let started = false;
 
-    <script>
-        const baitBtn = document.getElementById('bait-btn');
-        const barkAudio = document.getElementById('dog-bark');
+document.getElementById("btn").addEventListener("click", () => {
+    if (started) return;
+    started = true;
 
-        // 1. Tính năng Nút bấm chạy trốn khi Nghĩa định dí chuột vào
-        function moveButton() {
-            // Tính toán vị trí ngẫu nhiên trong màn hình
-            const maxX = window.innerWidth - baitBtn.offsetWidth - 20;
-            const maxY = window.innerHeight - baitBtn.offsetHeight - 20;
-            
-            const randomX = Math.max(10, Math.floor(Math.random() * maxX));
-            const randomY = Math.max(10, Math.floor(Math.random() * maxY));
-            
-            baitBtn.style.left = randomX + 'px';
-            baitBtn.style.top = randomY + 'px';
-        }
+    // đổi giao diện
+    document.getElementById("cover").style.display = "none";
+    document.getElementById("troll").style.display = "block";
 
-        // Di chuột vào là nút tự bay chỗ khác
-        baitBtn.addEventListener('mouseover', moveButton);
-        // Chạm vào trên điện thoại cũng bay luôn
-        baitBtn.addEventListener('touchstart', (e) => {
-            e.preventDefault();
-            moveButton();
-        });
+    // 🎵 Rickroll audio chuẩn (có tiếng)
+    audio = new Audio("https://ia800905.us.archive.org/16/items/NeverGonnaGiveYouUp/jocofullinterview41.mp3");
+    audio.loop = true;
+    audio.play();
 
-        // 2. Sự kiện Click toàn màn hình để hiện ảnh troll
-        document.addEventListener('click', function(e) {
-            // Không kích hoạt nếu bấm trúng cái nút (thực ra chả bao giờ bấm trúng được)
-            if (e.target === baitBtn) return;
+    // hiệu ứng chữ rơi
+    setInterval(createText, 150);
+});
 
-            // Kích hoạt hiệu ứng rung màn hình
-            document.body.classList.add('shake');
-            setTimeout(() => document.body.classList.remove('shake'), 200);
+function createText() {
+    const t = document.createElement("div");
+    t.className = "text";
+    t.innerText = ["CON CHÓ NGHĨA 😎", "MÀY ĐÃ BỊ RICK ROLL", "😂"][Math.floor(Math.random()*3)];
 
-            // Phát tiếng sủa (phải có tương tác người dùng mới phát được)
-            barkAudio.currentTime = 0;
-            barkAudio.play().catch(() => {}); // Tránh lỗi trình duyệt chặn audio
+    t.style.left = Math.random() * window.innerWidth + "px";
+    t.style.fontSize = (Math.random()*20 + 10) + "px";
+    t.style.animationDuration = (Math.random()*2 + 1) + "s";
 
-            // Tạo hiệu ứng xuất hiện ảnh tại vị trí click
-            createTrollPopup(e.clientX, e.clientY);
+    document.body.appendChild(t);
 
-            // Rage bait thêm: Tạo thêm 2 ảnh ngẫu nhiên xuất hiện ở chỗ khác cho Nghĩa hoa mắt
-            for(let i = 0; i < 2; i++) {
-                setTimeout(() => {
-                    const randomX = Math.random() * window.innerWidth;
-                    const randomY = Math.random() * window.innerHeight;
-                    createTrollPopup(randomX, randomY);
-                }, i * 150);
-            }
-        });
-
-        function createTrollPopup(x, y) {
-            const popup = document.createElement('div');
-            popup.className = 'troll-popup';
-            popup.style.left = x + 'px';
-            popup.style.top = y + 'px';
-            popup.style.animation = 'popOut 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards';
-
-            // Dùng ảnh chó ngẫu nhiên, thêm tham số random để không bị trùng ảnh cũ
-            const randomId = Math.floor(Math.random() * 1000);
-            popup.innerHTML = `
-                <img src="https://placedog.net/300/300?id=${randomId}" alt="chó">
-                <p>chó Nghĩa ăn cức</p>
-            `;
-
-            document.body.appendChild(popup);
-
-            // Biến mất sau 2.5 giây cho đỡ rác máy
-            setTimeout(() => {
-                popup.style.transition = 'opacity 0.3s ease';
-                popup.style.opacity = '0';
-                setTimeout(() => popup.remove(), 300);
-            }, 2500);
-        }
-
-        // Đặt vị trí ban đầu cho nút bait ở giữa bên dưới
-        window.onload = () => {
-            baitBtn.style.left = (window.innerWidth / 2 - baitBtn.offsetWidth / 2) + 'px';
-            baitBtn.style.top = (window.innerHeight / 2 + 100) + 'px';
-        };
-    </script>
+    setTimeout(() => t.remove(), 3000);
+}
+</script>
 
 </body>
 </html>
