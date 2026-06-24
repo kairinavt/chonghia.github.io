@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang web đặc biệt cho Nghĩa</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #1a1a1a;
+            color: white;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        h1 {
+            font-size: 2rem;
+            text-align: center;
+            color: #ff4757;
+        }
+
+        /* Phong cách cho phần tử troll xuất hiện khi click */
+        .troll-popup {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0px 10px 20px rgba(0,0,0,0.5);
+            text-align: center;
+            pointer-events: none; /* Tránh việc click trúng chính nó */
+            animation: popOut 0.3s ease-out forwards;
+            z-index: 9999;
+        }
+
+        .troll-popup img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .troll-popup p {
+            color: #d63031;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 8px 0 0 0;
+        }
+
+        /* Hiệu ứng xuất hiện */
+        @keyframes popOut {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Bấm vào bất kỳ đâu trên màn hình đi Nghĩa...</h1>
+
+    <script>
+        // Lắng nghe sự kiện click trên toàn bộ trang web
+        document.addEventListener('click', function(e) {
+            // Lấy tọa độ nơi người dùng click
+            const x = e.clientX;
+            const y = e.clientY;
+
+            // Tạo một phần tử div mới
+            const popup = document.createElement('div');
+            popup.className = 'troll-popup';
+            
+            // Định vị phần tử ngay tại vị trí click
+            popup.style.left = x + 'px';
+            popup.style.top = y + 'px';
+
+            // Chèn hình ảnh con chó và dòng chữ
+            // Lưu ý: Bạn có thể thay đổi link ảnh bên dưới bằng ảnh con chó bạn muốn
+            popup.innerHTML = `
+                <img src="https://placedog.net/300/300" alt="chó">
+                <p>chó Nghĩa ăn cức</p>
+            `;
+
+            // Thêm vào body để hiển thị
+            document.body.appendChild(popup);
+
+            // Tự động xóa bỏ sau 3 giây để tránh làm đơ máy nếu click quá nhiều
+            setTimeout(() => {
+                popup.remove();
+            }, 3000);
+        });
+    </script>
+
+</body>
+</html>
