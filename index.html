@@ -3,99 +3,200 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang web đặc biệt cho Nghĩa</title>
+    <title>Bí mật động trời về Nghĩa!</title>
     <style>
         body {
             margin: 0;
             padding: 0;
             width: 100vw;
             height: 100vh;
-            background-color: #1a1a1a;
+            background: radial-gradient(circle, #2c3e50, #000000);
             color: white;
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             overflow: hidden;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             cursor: pointer;
             user-select: none;
         }
 
-        h1 {
-            font-size: 2rem;
+        .container {
             text-align: center;
-            color: #ff4757;
+            pointer-events: none; /* Để click xuyên qua container xuống body */
         }
 
-        /* Phong cách cho phần tử troll xuất hiện khi click */
+        h1 {
+            font-size: 2.5rem;
+            color: #f1c40f;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+
+        p.hint {
+            font-size: 1.2rem;
+            color: #bdc3c7;
+        }
+
+        /* Nút bấm Bait trêu ngươi */
+        #bait-btn {
+            position: absolute;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            background-color: #e74c3c;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+            transition: all 0.1s ease;
+            pointer-events: auto; /* Cho phép tương tác */
+        }
+
+        /* Thần chú rung lắc khi bị click */
+        .shake {
+            animation: shakeEffect 0.2s ease-in-out;
+        }
+
+        @keyframes shakeEffect {
+            0% { transform: translate(0, 0); }
+            20% { transform: translate(-10px, 10px); }
+            40% { transform: translate(10px, -10px); }
+            60% { transform: translate(-10px, -10px); }
+            80% { transform: translate(10px, 10px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        /* Phần tử troll xuất hiện */
         .troll-popup {
             position: absolute;
             transform: translate(-50%, -50%);
-            background: white;
-            padding: 10px;
-            border-radius: 10px;
-            box-shadow: 0px 10px 20px rgba(0,0,0,0.5);
+            background: #fff;
+            padding: 12px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 30px rgba(255, 71, 87, 0.5);
             text-align: center;
-            pointer-events: none; /* Tránh việc click trúng chính nó */
-            animation: popOut 0.3s ease-out forwards;
+            pointer-events: none;
             z-index: 9999;
         }
 
         .troll-popup img {
-            width: 150px;
-            height: 150px;
+            width: 160px;
+            height: 160px;
             object-fit: cover;
-            border-radius: 8px;
+            border-radius: 10px;
+            border: 3px solid #d63031;
         }
 
         .troll-popup p {
             color: #d63031;
-            font-weight: bold;
-            font-size: 1.2rem;
-            margin: 8px 0 0 0;
+            font-weight: 900;
+            font-size: 1.4rem;
+            margin: 10px 0 0 0;
+            text-transform: uppercase;
         }
 
-        /* Hiệu ứng xuất hiện */
         @keyframes popOut {
-            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
-            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            0% { transform: translate(-50%, -50%) scale(0) rotate(-20deg); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
         }
     </style>
 </head>
 <body>
 
-    <h1>Bấm vào bất kỳ đâu trên màn hình đi Nghĩa...</h1>
+    <div class="container">
+        <h1>SỰ THẬT KINH HOÀNG VỀ THẰNG NGHĨA CHƯA AI BIẾT!</h1>
+        <p class="hint">Click vào bất cứ đâu để giải mã...</p>
+    </div>
+
+    <!-- Nút bait chạy trốn -->
+    <button id="bait-btn">Bấm vào đây để xem ảnh dìm của Nghĩa</button>
+
+    <!-- Audio tiếng chó sủa giả lập (Sử dụng link online miễn phí) -->
+    <audio id="dog-bark" src="https://assets.mixkit.co/active_storage/sfx/953/953-200.wav" preload="auto"></audio>
 
     <script>
-        // Lắng nghe sự kiện click trên toàn bộ trang web
-        document.addEventListener('click', function(e) {
-            // Lấy tọa độ nơi người dùng click
-            const x = e.clientX;
-            const y = e.clientY;
+        const baitBtn = document.getElementById('bait-btn');
+        const barkAudio = document.getElementById('dog-bark');
 
-            // Tạo một phần tử div mới
+        // 1. Tính năng Nút bấm chạy trốn khi Nghĩa định dí chuột vào
+        function moveButton() {
+            // Tính toán vị trí ngẫu nhiên trong màn hình
+            const maxX = window.innerWidth - baitBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - baitBtn.offsetHeight - 20;
+            
+            const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+            
+            baitBtn.style.left = randomX + 'px';
+            baitBtn.style.top = randomY + 'px';
+        }
+
+        // Di chuột vào là nút tự bay chỗ khác
+        baitBtn.addEventListener('mouseover', moveButton);
+        // Chạm vào trên điện thoại cũng bay luôn
+        baitBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        // 2. Sự kiện Click toàn màn hình để hiện ảnh troll
+        document.addEventListener('click', function(e) {
+            // Không kích hoạt nếu bấm trúng cái nút (thực ra chả bao giờ bấm trúng được)
+            if (e.target === baitBtn) return;
+
+            // Kích hoạt hiệu ứng rung màn hình
+            document.body.classList.add('shake');
+            setTimeout(() => document.body.classList.remove('shake'), 200);
+
+            // Phát tiếng sủa (phải có tương tác người dùng mới phát được)
+            barkAudio.currentTime = 0;
+            barkAudio.play().catch(() => {}); // Tránh lỗi trình duyệt chặn audio
+
+            // Tạo hiệu ứng xuất hiện ảnh tại vị trí click
+            createTrollPopup(e.clientX, e.clientY);
+
+            // Rage bait thêm: Tạo thêm 2 ảnh ngẫu nhiên xuất hiện ở chỗ khác cho Nghĩa hoa mắt
+            for(let i = 0; i < 2; i++) {
+                setTimeout(() => {
+                    const randomX = Math.random() * window.innerWidth;
+                    const randomY = Math.random() * window.innerHeight;
+                    createTrollPopup(randomX, randomY);
+                }, i * 150);
+            }
+        });
+
+        function createTrollPopup(x, y) {
             const popup = document.createElement('div');
             popup.className = 'troll-popup';
-            
-            // Định vị phần tử ngay tại vị trí click
             popup.style.left = x + 'px';
             popup.style.top = y + 'px';
+            popup.style.animation = 'popOut 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards';
 
-            // Chèn hình ảnh con chó và dòng chữ
-            // Lưu ý: Bạn có thể thay đổi link ảnh bên dưới bằng ảnh con chó bạn muốn
+            // Dùng ảnh chó ngẫu nhiên, thêm tham số random để không bị trùng ảnh cũ
+            const randomId = Math.floor(Math.random() * 1000);
             popup.innerHTML = `
-                <img src="https://placedog.net/300/300" alt="chó">
+                <img src="https://placedog.net/300/300?id=${randomId}" alt="chó">
                 <p>chó Nghĩa ăn cức</p>
             `;
 
-            // Thêm vào body để hiển thị
             document.body.appendChild(popup);
 
-            // Tự động xóa bỏ sau 3 giây để tránh làm đơ máy nếu click quá nhiều
+            // Biến mất sau 2.5 giây cho đỡ rác máy
             setTimeout(() => {
-                popup.remove();
-            }, 3000);
-        });
+                popup.style.transition = 'opacity 0.3s ease';
+                popup.style.opacity = '0';
+                setTimeout(() => popup.remove(), 300);
+            }, 2500);
+        }
+
+        // Đặt vị trí ban đầu cho nút bait ở giữa bên dưới
+        window.onload = () => {
+            baitBtn.style.left = (window.innerWidth / 2 - baitBtn.offsetWidth / 2) + 'px';
+            baitBtn.style.top = (window.innerHeight / 2 + 100) + 'px';
+        };
     </script>
 
 </body>
